@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>💘 Walentynka 💘</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff5f6d, #ffc371);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    img {
+      width: 220px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 60px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #ccc;
+      position: absolute;
+      left: 120px;
+      top: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Czy zostaniesz moją walentynką? 💖</h1>
+
+    <img src="https://media.giphy.com/media/l0MYC0LajbaPoEADu/giphy.gif" alt="love gif">
+
+    <div class="buttons">
+      <button id="yes" onclick="tak()">TAK 💘</button>
+      <button id="no">NIE 🙄</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 150);
+      const y = Math.random() * (window.innerHeight - 150);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    function tak() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          flex-direction:column;
+          background:#ff4d6d;
+          color:white;
+          font-family:Comic Sans MS;
+          text-align:center;
+        ">
+          <h1>💘 WIEDZIAŁEM, CHOLERA 😍 💘</h1>
+          <p>Najlepsza decyzja w Twoim życiu.</p>
+          <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" width="250">
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
